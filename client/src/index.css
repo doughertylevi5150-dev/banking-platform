@@ -2768,3 +2768,18 @@ a {
   .hub-card { padding: 12px; }
 }
 .topnav-link { white-space: nowrap; }
+
+.store-gear {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.store-gear-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+}
+.store-gear-item span { opacity: 0.8; font-size: 0.92rem; }
+.store-gear-item .store-gear-cta { opacity: 1; font-weight: 600; margin-top: auto; }

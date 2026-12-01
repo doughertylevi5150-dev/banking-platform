@@ -92,6 +92,22 @@ const FAQ = [
   },
 ]
 
+
+const AMAZON_TAG = 'levisbotunive-20'
+
+const GEAR = [
+  { name: 'Raspberry Pi 5 starter kit', why: 'A tiny always-on computer to run your own bots.', q: 'raspberry pi 5 starter kit' },
+  { name: 'NFC tap cards (NTAG215)', why: 'Blank tap cards for testing a reload counter.', q: 'ntag215 nfc cards' },
+  { name: 'USB NFC reader/writer', why: 'Read and write tap cards from any laptop.', q: 'acr122u usb nfc reader writer' },
+  { name: 'Android tablet with stand', why: 'A cheap counter screen for balances.', q: 'android tablet 10 inch with stand' },
+  { name: 'Mini PC for home servers', why: 'Runs bots, dashboards and automations 24/7.', q: 'mini pc home server' },
+  { name: 'Smart plugs', why: 'Let your bots switch real things on and off.', q: 'smart plug works with alexa google' },
+]
+
+function amazonLink(query) {
+  return `https://www.amazon.com/s?k=${encodeURIComponent(query)}&tag=${AMAZON_TAG}`
+}
+
 export default function StorePage({ query, signedInEmail = '', onOpenConsole }) {
   const [plans, setPlans] = useState([])
   const [live, setLive] = useState(false)
@@ -195,6 +211,9 @@ export default function StorePage({ query, signedInEmail = '', onOpenConsole }) 
           <button type="button" className="ghost-btn" onClick={scrollToPricing}>
             Pricing
           </button>
+          <a className="ghost-btn" href="#gear" onClick={(event) => { event.preventDefault(); document.getElementById('gear')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>
+            Gear
+          </a>
           {onOpenConsole && (
             <button type="button" className="secondary-btn" onClick={onOpenConsole}>
               {signedInEmail ? 'Console' : 'Owner login'}
@@ -374,6 +393,29 @@ export default function StorePage({ query, signedInEmail = '', onOpenConsole }) 
             </details>
           ))}
         </div>
+      </section>
+
+      <section className="store-section" id="gear">
+        <div className="store-section-head">
+          <h2>Bot builder gear</h2>
+          <p>The hardware I'd use to build bots and tap counters, on Amazon.</p>
+        </div>
+        <div className="store-gear">
+          {GEAR.map((item) => (
+            <a
+              key={item.name}
+              className="store-card store-gear-item"
+              href={amazonLink(item.q)}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+            >
+              <strong>{item.name}</strong>
+              <span>{item.why}</span>
+              <span className="store-gear-cta">Shop on Amazon →</span>
+            </a>
+          ))}
+        </div>
+        <p className="store-small">As an Amazon Associate I earn from qualifying purchases.</p>
       </section>
 
       <footer className="store-footer">
