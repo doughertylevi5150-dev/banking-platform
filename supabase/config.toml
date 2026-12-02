@@ -32,3 +32,6 @@ verify_jwt = false
 
 [functions.hub]
 verify_jwt = false
+
+[functions.signup]
+verify_jwt = false

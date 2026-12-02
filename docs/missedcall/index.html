@@ -35,11 +35,19 @@
   .tips li { margin:2px 0; }
   footer { color:var(--muted); font-size:.8rem; margin-top:20px; line-height:1.5; }
   a { color:#8fb8ff; }
+  .trial { margin-top:22px; background:var(--panel); border:1px solid rgba(74,213,155,.35); border-radius:22px; padding:16px; }
+  .trial h2 { margin:0 0 4px; font-size:1.2rem; }
+  .trial p { color:var(--muted); margin:0 0 12px; line-height:1.45; font-size:.92rem; }
+  .trial form { display:flex; flex-direction:column; gap:8px; }
+  .trial input { flex:none; width:100%; }
+  .trial .hp { position:absolute; left:-9999px; }
+  .trial .ok { color:var(--green); font-weight:600; line-height:1.45; }
+  .trial small { color:var(--muted); font-size:.78rem; line-height:1.4; }
 </style>
 </head>
 <body>
 <main>
-  <div class="brand">CallNabbit · San Diego</div>
+  <div class="brand">CallNabbit · San Diego · <a href="#trial">Start free trial</a></div>
   <h1>Never lose a job to a missed call.</h1>
   <p class="lede">You're a customer who just called <b>Mesa Flow Plumbing</b> (a sample business) and nobody picked up. Press the button and see what CallNabbit texts you, then reply like a real customer.</p>
 
@@ -64,9 +72,26 @@
     <li>Try: "I smell gas" — watch the safety rules kick in.</li>
   </ul>
 
+  <section class="trial" id="trial">
+    <h2>Start my free trial</h2>
+    <p>14 days free, then $79 a month. No setup fee, cancel anytime. Tap once and Levi switches it on for your number.</p>
+    <form id="trialForm">
+      <input id="tBiz" placeholder="Business name" required maxlength="120" autocomplete="organization">
+      <input id="tOwner" placeholder="Your first name" maxlength="80" autocomplete="given-name">
+      <input id="tPhone" placeholder="Business phone" required maxlength="30" inputmode="tel" autocomplete="tel">
+      <input id="tEmail" placeholder="Email (optional)" maxlength="120" inputmode="email" autocomplete="email">
+      <input id="tTrade" placeholder="Trade (plumbing, HVAC, detailing...)" maxlength="60">
+      <input id="tWeb" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="start" id="tGo" type="submit">Start my free trial</button>
+      <small>No card needed today. By tapping, you agree Levi can text or call this number about setup.</small>
+      <div class="err" id="tErr"></div>
+    </form>
+    <div class="ok" id="tOk" hidden>You're in! Levi will text you within one business day to switch CallNabbit on for your number.</div>
+  </section>
+
   <footer>
     Demo of an AI assistant. It works for a made-up plumber, books nothing real, and sends no texts. Please don't enter personal information.
-    Want it on your business line? Text Levi at (619) 972-6527 to set up CallNabbit.
+    Questions? Text Levi at (619) 972-6527.
   </footer>
 </main>
 <script>
@@ -130,6 +155,24 @@
   $('reset').addEventListener('click', () => {
     history = []; lead = {}; optedOut = false; $('thread').innerHTML = ''; showLead({});
     $('startWrap').hidden = false; $('compose').hidden = true; $('reset').hidden = true; $('err').textContent = '';
+  });
+})();
+</script>
+<script>
+(() => {
+  const f = document.getElementById('trialForm'), g = (id) => document.getElementById(id);
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault(); g('tErr').textContent = ''; g('tGo').disabled = true;
+    try {
+      const res = await fetch('https://fwvqnuebcapvxtelhtld.supabase.co/functions/v1/signup', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ business: g('tBiz').value, owner: g('tOwner').value, phone: g('tPhone').value, email: g('tEmail').value, trade: g('tTrade').value, website: g('tWeb').value }),
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) { g('tErr').textContent = d.error || 'Could not sign up right now. Text Levi at (619) 972-6527.'; return; }
+      f.hidden = true; g('tOk').hidden = false;
+    } catch { g('tErr').textContent = "Can't connect. Text Levi at (619) 972-6527."; }
+    finally { g('tGo').disabled = false; }
   });
 })();
 </script>
