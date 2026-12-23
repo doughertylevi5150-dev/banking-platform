@@ -16,7 +16,7 @@ jobs:
         run: |
           set -uo pipefail
           code=$(curl -sS --max-time 90 -o /tmp/tick.json -w '%{http_code}' \
-            -X POST 'https://base44.app/api/apps/6ae17320e2bf99b777448a91/functions/foundryOps' \
+            -X POST 'https://fwvqnuebcapvxtelhtld.supabase.co/functions/v1/foundryOps' \
             -H 'Content-Type: application/json' \
             -d '{"action":"tick"}') || code=000
           echo "foundryOps tick -> HTTP $code"
